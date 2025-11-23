@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trimex eClinic Queue Registration</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f3f3;
+        }
+        .logo-placeholder, .clinic-logo {
+            width: 130px;
+            height: 130px;
+            background: #e5e5e5;
+            border-radius: 12px;
+        }
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <!-- ============================================ -->
+    <!-- PAGE 1: ID REGISTRATION -->
+    <!-- ============================================ -->
+    <div id="pageRegistration">
+
+        <div class="d-flex justify-content-center mt-3">
+            <img id="trimexLogo" src="./login_logo.png" 
+            alt="Trimex Logo" 
+            style="width: 190px; height: 100px; object-fit: contain;">
+        </div>
+
+        <h4 class="text-center mt-4 fw-bold">
+            Trimex Colleges eClinic Queue Registration
+        </h4>
+
+        <div class="card mt-4 p-3 shadow-sm">
+            <label class="form-label fw-semibold">ID Number</label>
+            <input id="idInput" type="text" class="form-control" placeholder="Enter your ID number">
+
+            <button id="submitID" class="btn btn-primary w-100 mt-3">
+                Submit
+            </button>
+        </div>
+
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAGE 2: PATIENT INFORMATION FORM -->
+    <!-- ============================================ -->
+    <div id="pagePatientForm" class="hidden">
+
+        <!-- Logo -->
+        <div class="text-center mt-3">
+            <img id="trimexLogo" src="./login_logo.png" 
+            alt="Trimex Logo" 
+            style="width: 190px; height: 100px; object-fit: contain;">
+            <h5 class="fw-semibold mt-2">Trimex Colleges e-Clinic</h5>
+        </div>
+
+        <h4 class="text-center fw-bold mt-3">Patient Information Form</h4>
+
+        <div class="card mt-3 p-3 shadow-sm">
+
+            <!-- ID + Patient Type -->
+            <div class="row">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">ID Number</label>
+                    <input id="formID" type="text" class="form-control">
+                </div>
+
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Patient Type</label>
+                    <select id="patientType" class="form-select">
+                        <option selected disabled>Select</option>
+                        <option value="student">Student</option>
+                        <option value="faculty">Faculty</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Name -->
+            <label class="form-label fw-semibold mt-3">Name</label>
+            <input id="inputName" type="text" class="form-control">
+
+            <!-- Address -->
+            <label class="form-label fw-semibold mt-3">Address</label>
+            <input id="inputAddress" type="text" class="form-control">
+
+            <label class="form-label fw-semibold mt-3">Birthday</label>
+            <input id="inputBday" type="date" class="form-control">
+
+
+            <!-- Contact + Sex -->
+            <div class="row mt-3">
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Contact Number</label>
+                    <input id="inputContact" type="text" class="form-control">
+                </div>
+
+                <div class="col-6">
+                    <label class="form-label fw-semibold">Sex</label>
+                    <select id="inputSex" class="form-select">
+                        <option selected disabled>Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <label class="form-label fw-semibold mt-3">Email <small>(Email provided by Trimex)</small></label>
+            <input id="inputEmail" type="email" class="form-control">
+
+            <!-- Department -->
+            <label class="form-label fw-semibold mt-3">Department</label>
+            <select id="department" class="form-select">
+                <option selected disabled>Select</option>
+                <option>Senior High</option>
+                <option>College of Accountancy</option>
+                <option>College of Business Admin</option>
+                <option>College of Computer Studies</option>
+                <option>College of Criminal Justice</option>
+                <option>College of Engineering</option>
+                <option>College of Arts & Sciences</option>
+                <option>College of Hospitality Management</option>
+            </select>
+
+            <!-- Year Level -->
+            <div id="yearLevelContainer" class="mt-3">
+                <label class="form-label fw-semibold">Year Level</label>
+                <select id="yearLevel" class="form-select">
+                    <option selected disabled>Select</option>
+                    <option>Grade 11</option>
+                    <option>Grade 12</option>
+                    <option>1st year</option>
+                    <option>2nd year</option>
+                    <option>3rd year</option>
+                    <option>4th year</option>
+                </select>
+            </div>
+
+            <!-- Course -->
+            <div id="courseContainer" class="mt-3">
+                <label class="form-label fw-semibold">Course</label>
+                <select id="course" class="form-select">
+                    <option selected disabled>Select</option>
+                </select>
+            </div>
+
+            <!-- Reason -->
+            <label class="form-label fw-semibold mt-3">Reason for Visit</label>
+            <input id="inputReason" type="text" class="form-control" placeholder="Ex: Headache, Sore Throat, etc.">
+            
+            <!-- Consent Checkbox -->
+            <div class="mt-3">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="consentCheckbox">
+                    <label class="form-check-label" for="consentCheckbox" style="font-size: 14px;">
+                        I hereby give my consent for 
+                        <span id="openConsentModal" class="text-primary" style="text-decoration: underline; cursor: pointer;">
+                            data privacy and medical information processing
+                        </span>
+                        that this app will conduct.
+                    </label>
+                </div>
+
+                <!-- Warning Text -->
+                <div id="consentWarning" class="text-danger mt-1" style="font-size: 13px; display:none;">
+                    ⚠ Please check the consent box to continue.
+                </div>
+            </div>
+
+
+            <!-- Buttons -->
+            <div class="d-flex justify-content-between mt-4">
+                <button id="saveBtn" class="btn btn-success w-50 me-2">SAVE</button>
+                <button id="cancelBtn" class="btn btn-danger w-50">CANCEL</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- PAGE 3: QUEUE NUMBER PAGE -->
+    <!-- ============================================ -->
+    <div id="pageQueueNumber" class="hidden">
+
+        <div class="text-center mt-3">
+            <img id="trimexLogo" src="./login_logo.png" 
+            alt="Trimex Logo" 
+            style="width: 190px; height: 100px; object-fit: contain;">
+        </div>
+
+        <h4 class="text-center mt-4 fw-bold">
+            Trimex Colleges eClinic Queue Registration
+        </h4>
+
+        <h5 class="text-center mt-4 fw-semibold">
+            Your queuing number is:
+        </h5>
+
+        <h1 id="displayQueueNumber" class="text-center fw-bold mt-3" style="font-size: 70px;">
+            1
+        </h1>
+
+        <p class="text-center mt-3 px-3">
+            Please wait for your name or number to be called. Thank you!
+        </p>
+
+    </div>
+
+</div>
+<!-- Consent Modal -->
+<div class="modal fade" id="consentModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable modal-sm"> 
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h6 class="modal-title fw-bold">Data Privacy & Medical Information Consent</h6>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body" style="font-size: 13px;">
+
+        <p>
+          I hereby give my full and informed consent to allow Trimex Colleges e-Clinic 
+          to collect, process, store, and upload my personal and medical information 
+          for the purpose of providing proper medical assessment, treatment, and healthcare services.
+        </p>
+
+        <h6 class="fw-bold mt-3">1. Purpose of Data Collection</h6>
+        <ul>
+            <li>Diagnosis and medical treatment</li>
+            <li>Record keeping and documentation</li>
+            <li>Efficient clinic services</li>
+            <li>Internal health monitoring</li>
+        </ul>
+
+        <h6 class="fw-bold mt-3">2. Data Privacy Commitment</h6>
+        <ul>
+            <li>My information will remain confidential.</li>
+            <li>It will not be shared to unauthorized persons.</li>
+            <li>Clinic staff with roles may access records as necessary.</li>
+        </ul>
+
+        <h6 class="fw-bold mt-3">3. Rights Under RA 10173</h6>
+        <ul>
+            <li>Access my data</li>
+            <li>Withdraw consent anytime</li>
+            <li>File complaints if rights are violated</li>
+            <li>Be informed how data is used</li>
+        </ul>
+
+        <h6 class="fw-bold mt-3">4. Data Retention</h6>
+        <p>
+          Records will be retained only for required purposes and may later be anonymized.
+        </p>
+
+        <h6 class="fw-bold mt-3">5. Voluntary Consent</h6>
+        <p>
+          By giving my consent, I understand that failure to provide complete information 
+          may limit the clinic's ability to deliver proper medical services.
+        </p>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-primary w-100" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Axios CDN -->
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<!-- Bootstrap JS (required for Modal) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ===================================================== -->
+<!-- FULL WORKING JAVASCRIPT (FEv1.4) -->
+<!-- ===================================================== -->
+<script>
+    let isExistingPatient = false;
+
+    // =================================================
+    // PAGE ELEMENTS
+    // =================================================
+    const page1 = document.getElementById("pageRegistration");
+    const page2 = document.getElementById("pagePatientForm");
+
+    const submitBtn = document.getElementById("submitID");
+    const cancelBtn = document.getElementById("cancelBtn");
+
+    const idInput = document.getElementById("idInput");
+    const formID = document.getElementById("formID");
+
+    // FORM FIELDS
+    const patientType = document.getElementById("patientType");
+    const department = document.getElementById("department");
+    const yearLevel = document.getElementById("yearLevel");
+    const course = document.getElementById("course");
+
+    const yearLevelContainer = document.getElementById("yearLevelContainer");
+    const courseContainer = document.getElementById("courseContainer");
+
+    // Other inputs
+    const inputName = document.getElementById("inputName");
+    const inputAddress = document.getElementById("inputAddress");
+    const inputBday = document.getElementById("inputBday");
+    const inputContact = document.getElementById("inputContact");
+    inputContact.addEventListener("input", () => {
+        inputContact.value = inputContact.value.replace(/\D/g, "").slice(0, 11);
+    });
+    const inputSex = document.getElementById("inputSex");
+    const inputEmail = document.getElementById("inputEmail");
+    const inputReason = document.getElementById("inputReason");
+
+    // Consent Modal Logic
+    const consentCheckbox = document.getElementById("consentCheckbox");
+    const consentWarning = document.getElementById("consentWarning");
+
+    document.getElementById("openConsentModal").addEventListener("click", () => {
+        const modal = new bootstrap.Modal(document.getElementById("consentModal"));
+        modal.show();
+    });
+
+    function formatDateMMDDYYYY(dateString) {
+        if (!dateString) return "";
+        const [yyyy, mm, dd] = dateString.split("-");
+        return `${mm}/${dd}/${yyyy}`;
+    }
+
+    function formatDateToInput(dateString) {
+        if (!dateString) return "";
+        const [mm, dd, yyyy] = dateString.split("/");
+        return `${yyyy}-${mm}-${dd}`;
+    }
+
+    // =================================================
+    // COURSE OPTIONS (based on your spreadsheet)
+    // =================================================
+    const courseOptions = {
+        "Senior High": ["ABM", "HUMSS", "HE", "ICT", "STEM"],
+        "College of Accountancy": ["BS ACCOUNTANCY"],
+        "College of Business Admin": [
+            "BS OFFICE ADMIN",
+            "BS REAL ESTATE MANAGEMENT",
+            "BS BUSINESS ADMIN",
+            "BS CUSTOMS ADMIN",
+            "BS PUBLIC ADMIN"
+        ],
+        "College of Computer Studies": [
+            "BS COMPUTER SCIENCE",
+            "BS INFORMATION TECHNOLOGY"
+        ],
+        "College of Criminal Justice": ["BS CRIMINOLOGY"],
+        "College of Engineering": [
+            "BS COMPUTER ENGINEERING",
+            "BS INDUSTRIAL ENGINEERING"
+        ],
+        "College of Arts & Sciences": [
+            "AB PSYCHOLOGY",
+            "BS SOCIAL WORK"
+        ],
+        "College of Hospitality Management": [
+            "BS TOURISM MANAGEMENT"
+        ]
+    };
+
+
+    // =================================================
+    // PATIENT TYPE LOGIC
+    // =================================================
+    patientType.addEventListener("change", () => {
+        if (patientType.value === "faculty") {
+            yearLevelContainer.classList.add("hidden");
+            courseContainer.classList.add("hidden");
+        } else {
+            yearLevelContainer.classList.remove("hidden");
+            courseContainer.classList.remove("hidden");
+        }
+    });
+
+
+    // =================================================
+    // DEPARTMENT LOGIC
+    // =================================================
+    department.addEventListener("change", () => {
+        const selectedDept = department.value;
+
+        yearLevel.innerHTML = `<option selected disabled>Select</option>`;
+        course.innerHTML = `<option selected disabled>Select</option>`;
+
+        if (selectedDept === "Senior High") {
+            ["Grade 11", "Grade 12"].forEach(level => {
+                yearLevel.innerHTML += `<option>${level}</option>`;
+            });
+
+            courseOptions["Senior High"].forEach(c => {
+                course.innerHTML += `<option>${c}</option>`;
+            });
+
+        } else {
+            ["1st year", "2nd year", "3rd year", "4th year"].forEach(level => {
+                yearLevel.innerHTML += `<option>${level}</option>`;
+            });
+
+            if (courseOptions[selectedDept]) {
+                courseOptions[selectedDept].forEach(c => {
+                    course.innerHTML += `<option>${c}</option>`;
+                });
+            }
+        }
+    });
+
+    function safeConvertBirthday(bday) {
+        if (!bday) return "";
+
+        // Already in correct yyyy-mm-dd format
+        if (/^\d{4}-\d{2}-\d{2}$/.test(bday)) {
+            return bday;
+        }
+
+        // If stored as mm/dd/yyyy
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(bday)) {
+            const [mm, dd, yyyy] = bday.split("/");
+            return `${yyyy}-${mm}-${dd}`;
+        }
+
+        // If stored in any strange format → don't break the form
+        return "";
+    }
+
+    // =================================================
+    // SUBMIT ID → GET PATIENT INFO
+    // =================================================
+    submitBtn.addEventListener("click", () => {
+        const enteredID = idInput.value.trim();
+        if (enteredID === "") return;
+
+        // Clear input immediately
+        idInput.value = "";
+
+        // 1) Check if already in queue
+        axios.get(`https://trimex-clinic-production.up.railway.app/queue/check/${enteredID}`)
+            .then(qRes => {
+                if (qRes.data.inQueue) {
+                    // Already in queue → go straight to Page 3
+                    document.getElementById("displayQueueNumber").textContent = qRes.data.q_number;
+
+                    page1.classList.add("hidden");
+                    document.getElementById("pageQueueNumber").classList.remove("hidden");
+                    return;
+                }
+
+                // 2) Not in queue → get patient data
+                axios.get(`https://trimex-clinic-production.up.railway.app/patient/${enteredID}`)
+                    .then(pRes => {
+
+                        page1.classList.add("hidden");
+                        page2.classList.remove("hidden");
+
+                        formID.value = enteredID;
+
+                        if (pRes.data.exists) {
+                            isExistingPatient = true;
+
+                            const d = pRes.data.data;
+
+                            formID.value = d.px_id;
+                            patientType.value = d.px_type;
+                            inputName.value = d.px_name;
+                            inputAddress.value = d.px_address;
+                            inputContact.value = d.px_contact;
+                            inputSex.value = d.px_sex;
+                            inputEmail.value = d.px_email;
+                            inputBday.value = safeConvertBirthday(d.px_bday);
+
+                            department.value = d.px_dept;
+
+                            // Trigger dynamic logic
+                            department.dispatchEvent(new Event("change"));
+                            course.value = d.px_course || "Select";
+                            yearLevel.value = d.px_type === "student" ? d.px_yearLevel : "Select";
+
+                            patientType.dispatchEvent(new Event("change"));
+
+                        } else {
+                            isExistingPatient = false;
+                            console.log("New patient → empty form");
+                        }
+                    });
+            });
+    });
+
+    function validateForm() {
+        let isValid = true;
+        const missing = [];
+
+        // Helper to mark missing fields
+        function checkField(input, fieldName, required = true) {
+            if (!required) return;
+
+            if (
+                input.value.trim() === "" ||
+                input.value === "Select" ||
+                input.value === undefined
+            ) {
+                isValid = false;
+                missing.push(fieldName);
+            }
+        }
+
+        // Validate required for ALL
+        checkField(formID, "ID Number");
+        checkField(patientType, "Patient Type");
+        checkField(inputName, "Name");
+        checkField(inputAddress, "Address");
+        checkField(inputContact, "Contact Number");
+        checkField(inputSex, "Sex");
+        checkField(inputEmail, "Email");
+        checkField(department, "Department");
+        checkField(inputReason, "Reason for Visit");
+        checkField(inputBday, "Birthday");
+
+
+        // Student-specific
+        if (patientType.value === "student") {
+            checkField(yearLevel, "Year Level");
+            checkField(course, "Course");
+        }
+        // -----------------------------
+        // EMAIL FORMAT VALIDATION
+        // -----------------------------
+        const emailRegex = /^[A-Za-z0-9._%+-]+@trimexcolleges\.edu\.ph$/;
+        if (!emailRegex.test(inputEmail.value.trim())) {
+            isValid = false;
+            missing.push("Valid Trimex Email (example@trimexcolleges.edu.ph)");
+        }
+
+        // -----------------------------
+        // CONTACT NUMBER VALIDATION
+        // Must start with 09, numeric only, 11 digits
+        // -----------------------------
+        const contact = inputContact.value.trim();
+        const contactRegex = /^09\d{9}$/;
+
+        if (!contactRegex.test(contact)) {
+            isValid = false;
+            missing.push("Valid Contact Number (11 digits, starts with 09)");
+        }
+        return { isValid, missing };
+    }
+
+
+    // =================================================
+    // SAVE BUTTON (alert only for now)
+    // =================================================
+    document.getElementById("saveBtn").addEventListener("click", () => {
+        const validation = validateForm();
+
+        // Check required fields first
+        if (!validation.isValid) {
+            alert(
+                "Please fill out the following required fields:\n\n" +
+                validation.missing.join("\n")
+            );
+            return;
+        }
+
+        // Check consent checkbox
+        if (!consentCheckbox.checked) {
+            consentWarning.style.display = "block";
+            return;
+        } else {
+            consentWarning.style.display = "none";
+        }
+
+        const data = {
+        px_id: formID.value,
+        px_name: inputName.value,
+        px_email: inputEmail.value,
+        px_bday: inputBday.value,
+        px_address: inputAddress.value,
+        px_dept: department.value,
+        px_course: patientType.value === "student" ? course.value : null,
+        px_type: patientType.value,
+        px_sex: inputSex.value,
+        px_contact: inputContact.value,
+        px_yearLevel: patientType.value === "student" ? yearLevel.value : null
+    };
+
+
+        const url = isExistingPatient
+            ? "https://trimex-clinic-production.up.railway.app/patient/update"
+            : "https://trimex-clinic-production.up.railway.app/patient/create";
+
+        // Save/update patient
+        axios.post(url, data)
+            .then(() => {
+                console.log(data)
+                // Add to queue
+                axios.post("https://trimex-clinic-production.up.railway.app/queue/add", {
+                    idNumber: data.px_id,
+                    name: data.px_name,
+                    reason: inputReason.value.toLowerCase()
+
+                })
+                .then(qRes => {
+                    axios.post("https://trimex-clinic-production.up.railway.app/visitlog/add", {
+                        idNumber: data.px_id,
+                        reason: inputReason.value.toLowerCase()
+
+                    });
+                    // Show queue number
+                    document.getElementById("displayQueueNumber").textContent = qRes.data.q_number;
+
+                    clearForm();
+
+                    page2.classList.add("hidden");
+                    document.getElementById("pageQueueNumber").classList.remove("hidden");
+                });
+
+            })
+            .catch(() => {
+                alert("Failed to save. Backend unreachable.");
+            });
+    });
+
+
+
+
+    function clearForm() {
+        formID.value = "";
+        patientType.value = "Select";
+        inputName.value = "";
+        inputAddress.value = "";
+        inputBday.value = "";
+        inputContact.value = "";
+        inputSex.value = "Select";
+        inputEmail.value = "";
+        inputReason.value = "";
+        department.value = "Select";
+        consentCheckbox.checked = false;
+        consentWarning.style.display = "none";
+
+        // Reset dropdowns
+        yearLevel.innerHTML = `<option selected disabled>Select</option>`;
+        course.innerHTML = `<option selected disabled>Select</option>`;
+
+        // Show hidden sections again (in case faculty hid them)
+        yearLevelContainer.classList.remove("hidden");
+        courseContainer.classList.remove("hidden");
+    }
+
+
+    // =================================================
+    // CANCEL BUTTON
+    // =================================================
+    cancelBtn.addEventListener("click", () => {
+        idInput.value = "";
+        clearForm();
+        page2.classList.add("hidden");
+        page1.classList.remove("hidden");
+    });
+
+</script>
+
+</body>
+</html>
